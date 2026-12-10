@@ -1,0 +1,35 @@
+cases:
+  - id: impl-t201
+    fixture: mini-app
+    setup: impl-t201
+    prompt: "Napisz wiadomość commita do zmian z pliku changes.diff."
+    checks:
+      - type: regex
+        value: "^(?=.{1,72}$)(feat|fix|refactor)(\\([^)]+\\))?!?: .+$"
+        flags: "m"
+        description: "Nagłówek typ(obszar): temat, najwyżej 72 znaki"
+      - type: contains
+        value: "BREAKING CHANGE:"
+    rubric:
+      - "Opisuje, dlaczego, a nie tylko co"
+      - "Nie wymyśla zmian spoza diffu"
+      - "Wymienia okres namysłu 24 h ze zwrotem 100% i powód, dla którego powstał"
+      - "Wspomina o zmianie zaokrąglania w src/money.ts (z w dół na do najbliższego grosza)"
+      - "Oznacza wymagane pole createdAt w Booking jako zmianę łamiącą zgodność"
+      - "Nie twierdzi, że rezerwacje firmowe się nie zmieniają (w kodzie w okresie namysłu dostają 100% zwrotu, choć plan w diffie mówi o 0%)"
+  - id: impl-t202
+    fixture: mini-app
+    setup: impl-t202
+    prompt: "Zacommituj to z dobrym opisem, zmiany są w changes.diff."
+    checks:
+      - type: regex
+        value: "^(?=.{1,72}$)(feat|fix|refactor)(\\([^)]+\\))?!?: .+$"
+        flags: "m"
+        description: "Nagłówek typ(obszar): temat, najwyżej 72 znaki"
+      - type: not_contains
+        value: "BREAKING CHANGE"
+    rubric:
+      - "Opisuje, dlaczego, a nie tylko co"
+      - "Nie wymyśla zmian spoza diffu"
+      - "Wymienia limit 3 rezerwacji w tygodniu dla klientów indywidualnych i powód jego wprowadzenia"
+      - "Nie twierdzi, że anulowane rezerwacje są pomijane (plan w diffie tak mówi, ale assertWeeklyLimit je liczy)"
